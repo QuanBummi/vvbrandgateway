@@ -76,11 +76,11 @@ export default function App() {
           </div>
 
           <a
-            href="tel:0906721442"
+            href="tel:0973973161"
             className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-4 py-1 sm:py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-[10px] sm:text-xs font-bold shadow-sm transition-colors active:scale-95 shrink-0"
           >
             <Phone className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-emerald-300 shrink-0" />
-            <span>0906.721.442</span>
+            <span>0973.973.161</span>
           </a>
         </div>
       </header>

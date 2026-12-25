@@ -41,7 +41,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
       displayUrl: 'vvflorielle.pages.dev',
       targetUrl: floralUrl,
       accent: 'emerald',
-      hours: '07:00 – 22:30',
+      hours: '07:30 – 22:00',
       deliverySpeed: 'Hoa Thiết Kế',
       highlights: ['Khai Trương', 'Hoa Sinh Nhật', 'Lan Hồ Điệp'],
       previewProducts: [
@@ -74,7 +74,7 @@ export function getStoreGatewayConfigs(): StoreGatewayConfig[] {
       displayUrl: 'bummi.pages.dev',
       targetUrl: snackUrl,
       accent: 'orange',
-      hours: '09:00 – 23:00',
+      hours: '08:00 – 23:00',
       deliverySpeed: 'Ẩm Thực Trẻ',
       highlights: ['Mỳ Cay 7 Cấp', 'Lẩu Mini', 'Trà Hoa Quả'],
       previewProducts: [
