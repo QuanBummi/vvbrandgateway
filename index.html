@@ -33,14 +33,29 @@
     <meta name="twitter:image" content="https://vvbrandgateway.pages.dev/og-banner.jpg" />
     <meta name="theme-color" content="#059669" />
     <link rel="icon" type="image/webp" href="/logo-vvflorielle-square.webp" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vv_gateway_theme_mode_v1');
+          var mode = (saved === 'dark' || saved === 'auto' || saved === 'light') ? saved : 'light';
+          var isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          if (isDark) root.classList.add('dark');
+          root.setAttribute('data-theme-mode', mode);
+          root.setAttribute('data-resolved-theme', isDark ? 'dark' : 'light');
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: {
-              sans: ['"Patrick Hand"', '"Plus Jakarta Sans"', 'sans-serif'],
-              serif: ['"Patrick Hand"', 'cursive', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
             },
           },
         },

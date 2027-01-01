@@ -93,23 +93,23 @@ export const LivePreviewWindow: React.FC<LivePreviewWindowProps> = ({ store, onE
   const theme = isFloral
     ? {
         cardTint:
-          'border-emerald-200/80 hover:border-emerald-400/90 hover:shadow-[0_24px_54px_-12px_rgba(5,150,105,0.24)]',
+          'border-emerald-200/80 dark:border-white/15 hover:border-emerald-400/90 dark:hover:border-emerald-400/45 hover:shadow-[0_24px_54px_-12px_rgba(5,150,105,0.24)] dark:hover:shadow-[0_24px_54px_-12px_rgba(16,185,129,0.25)]',
         dot: 'bg-emerald-500',
         btnGradient:
           'from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-700 hover:to-teal-700 shadow-emerald-600/25',
-        accentText: 'text-emerald-700',
-        iconBox: 'bg-emerald-50 border-emerald-200/80 text-emerald-700',
-        glowBg: 'from-emerald-50 via-white to-rose-50',
+        accentText: 'text-emerald-700 dark:text-emerald-300',
+        iconBox: 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/80 dark:border-emerald-400/25 text-emerald-700 dark:text-emerald-300',
+        glowBg: 'from-emerald-50 via-white to-rose-50 dark:from-[#161b22] dark:via-[#1c232d] dark:to-[#13181f]',
       }
     : {
         cardTint:
-          'border-orange-200/80 hover:border-orange-400/90 hover:shadow-[0_24px_54px_-12px_rgba(234,88,12,0.24)]',
+          'border-orange-200/80 dark:border-white/15 hover:border-orange-400/90 dark:hover:border-orange-400/45 hover:shadow-[0_24px_54px_-12px_rgba(234,88,12,0.24)] dark:hover:shadow-[0_24px_54px_-12px_rgba(249,115,22,0.25)]',
         dot: 'bg-orange-500',
         btnGradient:
           'from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-amber-600 shadow-orange-500/25',
-        accentText: 'text-orange-700',
-        iconBox: 'bg-orange-50 border-orange-200/80 text-orange-600',
-        glowBg: 'from-orange-50 via-white to-lime-50',
+        accentText: 'text-orange-700 dark:text-orange-300',
+        iconBox: 'bg-orange-50 dark:bg-orange-950/60 border-orange-200/80 dark:border-orange-400/25 text-orange-600 dark:text-orange-300',
+        glowBg: 'from-orange-50 via-white to-lime-50 dark:from-[#161b22] dark:via-[#1c232d] dark:to-[#13181f]',
       };
 
   return (
@@ -124,29 +124,29 @@ export const LivePreviewWindow: React.FC<LivePreviewWindowProps> = ({ store, onE
           >
             {isFloral ? <Flower2 className="w-4 h-4" /> : <Flame className="w-4 h-4" />}
           </div>
-          <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
             {store.brandName}
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-1">{store.subtitle}</p>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-snug mt-1">{store.subtitle}</p>
       </div>
 
       {/* Khung Cửa Sổ Live Preview (Cố định 16:10, sắc nét trên cả Mobile 1 cột lẫn Desktop 2 cột) */}
-      <div className="relative rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-inner">
+      <div className="relative rounded-2xl border border-slate-200/90 dark:border-white/15 bg-white dark:bg-[#141920] overflow-hidden shadow-inner">
         {/* Compact Browser Chrome */}
-        <div className="h-7 px-2.5 sm:px-3 bg-slate-100/95 border-b border-slate-200/80 flex items-center justify-between gap-2">
+        <div className="h-7 px-2.5 sm:px-3 bg-slate-100/95 dark:bg-[#1c232d] border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1 shrink-0">
             <span className="w-2 h-2 rounded-full bg-rose-400" />
             <span className="w-2 h-2 rounded-full bg-amber-400" />
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
           </div>
 
-          <div className="flex-1 min-w-0 max-w-[210px] mx-auto px-2 py-0.5 rounded bg-white border border-slate-200/80 text-[9px] sm:text-[9.5px] font-mono text-slate-500 truncate text-center">
+          <div className="flex-1 min-w-0 max-w-[210px] mx-auto px-2 py-0.5 rounded bg-white dark:bg-[#262e38] border border-slate-200/80 dark:border-white/15 text-[9px] sm:text-[9.5px] font-mono text-slate-500 dark:text-slate-300 truncate text-center">
             {store.displayUrl}
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="inline-flex items-center gap-1 text-[9px] sm:text-[9.5px] font-semibold text-slate-600">
+            <span className="inline-flex items-center gap-1 text-[9px] sm:text-[9.5px] font-semibold text-slate-600 dark:text-slate-300">
               <span className={`w-1.5 h-1.5 rounded-full ${theme.dot} shrink-0`} />
               <span className="hidden sm:inline">{iframeReachable ? 'Live' : 'Xem Nhanh'}</span>
             </span>
@@ -159,8 +159,8 @@ export const LivePreviewWindow: React.FC<LivePreviewWindowProps> = ({ store, onE
                 }}
                 className={`px-1.5 py-0.5 rounded text-[9px] font-bold flex items-center gap-1 border transition-colors cursor-pointer shrink-0 ${
                   interactiveScroll
-                    ? 'bg-slate-900 text-white border-slate-900'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                    : 'bg-white dark:bg-[#262e38] text-slate-600 dark:text-slate-200 border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-[#313b48]'
                 }`}
                 title={interactiveScroll ? 'Tắt cuộn trực tiếp' : 'Cuộn xem trong khung'}
               >
@@ -204,9 +204,9 @@ export const LivePreviewWindow: React.FC<LivePreviewWindowProps> = ({ store, onE
               {store.previewProducts.map((prod) => (
                 <div
                   key={prod.name}
-                  className="rounded-xl bg-white/95 border border-white shadow-xs p-1.5 flex flex-col justify-between overflow-hidden"
+                  className="rounded-xl bg-white/95 dark:bg-[#262e38]/90 border border-white dark:border-white/15 shadow-xs p-1.5 flex flex-col justify-between overflow-hidden"
                 >
-                  <div className="aspect-[4/3] rounded-md overflow-hidden bg-slate-100">
+                  <div className="aspect-[4/3] rounded-md overflow-hidden bg-slate-100 dark:bg-[#161b22]">
                     <img
                       src={prod.imageUrl}
                       alt={prod.name}
@@ -215,7 +215,7 @@ export const LivePreviewWindow: React.FC<LivePreviewWindowProps> = ({ store, onE
                     />
                   </div>
                   <div className="pt-1">
-                    <p className="text-[9px] font-bold text-slate-800 truncate">{prod.name}</p>
+                    <p className="text-[9px] font-bold text-slate-800 dark:text-white truncate">{prod.name}</p>
                     <p className={`text-[9px] font-extrabold ${theme.accentText}`}>{prod.price}</p>
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export const LivePreviewWindow: React.FC<LivePreviewWindowProps> = ({ store, onE
               className="absolute inset-0 z-20 bg-slate-900/0 hover:bg-slate-900/15 transition-colors duration-200 flex items-center justify-center cursor-pointer group/veil"
               aria-label={`Truy cập ${store.brandName}`}
             >
-              <span className="opacity-0 group-hover:opacity-100 scale-95 group-hover/veil:scale-100 transition-all duration-200 px-3.5 py-1.5 rounded-full bg-white/95 text-slate-900 text-xs font-extrabold shadow-lg border border-white flex items-center gap-1.5">
+              <span className="opacity-0 group-hover:opacity-100 scale-95 group-hover/veil:scale-100 transition-all duration-200 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#161b22]/95 text-slate-900 dark:text-white text-xs font-extrabold shadow-lg border border-white dark:border-white/20 flex items-center gap-1.5">
                 <MousePointerClick className={`w-3.5 h-3.5 ${theme.accentText}`} />
                 <span>Mở {store.brandName}</span>
               </span>
@@ -241,8 +241,8 @@ export const LivePreviewWindow: React.FC<LivePreviewWindowProps> = ({ store, onE
       </div>
 
       {/* Meta + CTA Button */}
-      <div className="pt-3 mt-3 border-t border-slate-200/70 space-y-2.5">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 font-medium">
+      <div className="pt-3 mt-3 border-t border-slate-200/70 dark:border-white/10 space-y-2.5">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300 font-medium">
           <span className="inline-flex items-center gap-1 whitespace-nowrap">
             <Clock className={`w-3 h-3 shrink-0 ${theme.accentText}`} />
             <span>{store.hours}</span>
@@ -267,7 +267,7 @@ export const LivePreviewWindow: React.FC<LivePreviewWindowProps> = ({ store, onE
             href={store.targetUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 lg:p-3 rounded-2xl bg-white/95 hover:bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 shadow-xs transition-colors shrink-0"
+            className="p-2.5 lg:p-3 rounded-2xl bg-white/95 dark:bg-[#262e38]/90 hover:bg-white dark:hover:bg-[#313b48] border border-slate-200/90 dark:border-white/15 text-slate-600 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white shadow-xs transition-colors shrink-0"
             title={`Mở ${store.brandName} trong tab mới`}
             aria-label={`Mở ${store.brandName} trong tab mới`}
           >

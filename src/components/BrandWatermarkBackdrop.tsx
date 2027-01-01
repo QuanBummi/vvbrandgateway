@@ -18,10 +18,10 @@ import {
 export const BrandWatermarkBackdrop: React.FC = () => {
   return (
     <div className="fixed inset-0 -z-10 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-      {/* Lớp ánh sáng pastel dịu nhẹ ban đầu */}
-      <div className="absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-emerald-200/35 blur-3xl" />
-      <div className="absolute top-1/4 -right-24 w-[500px] h-[500px] rounded-full bg-orange-200/35 blur-3xl" />
-      <div className="absolute -bottom-24 left-1/3 w-[480px] h-[480px] rounded-full bg-rose-200/25 blur-3xl" />
+      {/* Lớp ánh sáng pastel dịu nhẹ ban đầu & quầng sáng obsidian ở Dark Mode */}
+      <div className="absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-emerald-200/35 dark:bg-emerald-500/20 blur-3xl" />
+      <div className="absolute top-1/4 -right-24 w-[500px] h-[500px] rounded-full bg-orange-200/35 dark:bg-orange-500/20 blur-3xl" />
+      <div className="absolute -bottom-24 left-1/3 w-[480px] h-[480px] rounded-full bg-rose-200/25 dark:bg-rose-500/15 blur-3xl" />
 
       {/* === DESKTOP (>= 1024px): Lề Trái Hoa & Lá • Lề Phải Ẩm Thực & Đồ Uống (Tất cả đều màu pastel nhẹ, tách khỏi chữ trung tâm) === */}
       <div className="hidden lg:block absolute inset-0">
