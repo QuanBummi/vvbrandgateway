@@ -2,20 +2,20 @@ import { useState, useEffect, useCallback } from 'react';
 
 export type ThemeMode = 'light' | 'dark' | 'auto';
 
-const STORAGE_KEY = 'vv_gateway_theme_mode_v1';
+const STORAGE_KEY = 'vv_gateway_theme_mode_v2';
 const THEME_EVENT = 'vv-gateway-theme-change';
 const LIGHT_META_COLOR = '#059669';
 const DARK_META_COLOR = '#090c10';
 
 export function getStoredThemeMode(): ThemeMode {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'auto';
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw === 'light' || raw === 'dark' || raw === 'auto') return raw;
   } catch {
     // Ignore storage restriction
   }
-  return 'light';
+  return 'auto';
 }
 
 export function resolveIsDark(mode: ThemeMode): boolean {
@@ -35,7 +35,14 @@ export function applyThemeModeToDom(mode: ThemeMode, suppressTransition = false)
     root.classList.toggle('dark', isDark);
     root.setAttribute('data-theme-mode', mode);
     root.setAttribute('data-resolved-theme', isDark ? 'dark' : 'light');
-    root.style.colorScheme = isDark ? 'dark' : 'light';
+    // 'only light' explicitly tells Chromium/Android/Safari Force-Dark NOT to invert manual Light mode
+    const scheme = isDark ? 'dark' : 'only light';
+    root.style.colorScheme = scheme;
+
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    if (metaScheme) {
+      metaScheme.setAttribute('content', scheme);
+    }
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
@@ -54,9 +61,14 @@ export function applyThemeModeToDom(mode: ThemeMode, suppressTransition = false)
 }
 
 export function getNextThemeMode(current: ThemeMode): ThemeMode {
-  if (current === 'light') return 'dark';
-  if (current === 'dark') return 'auto';
-  return 'light';
+  const systemIsDark = resolveIsDark('auto');
+  if (current === 'auto') {
+    return systemIsDark ? 'light' : 'dark';
+  }
+  if (systemIsDark) {
+    return current === 'light' ? 'dark' : 'auto';
+  }
+  return current === 'dark' ? 'light' : 'auto';
 }
 
 export function useThemeMode() {

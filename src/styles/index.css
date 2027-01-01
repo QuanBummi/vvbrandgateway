@@ -22,8 +22,12 @@ body {
   text-rendering: optimizeSpeed;
 }
 
+html[data-resolved-theme="light"] {
+  color-scheme: only light !important;
+}
+
 html.dark {
-  color-scheme: dark;
+  color-scheme: dark !important;
 }
 
 html.theme-switching,
